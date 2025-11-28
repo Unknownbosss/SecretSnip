@@ -1,6 +1,5 @@
 import { useState } from "react";
 import LinkModal from "../components/LinkModal";
-import NavBar from "../components/NavBar";
 import CreateNoteSection from "../components/CreateNoteSection";
 
 const CreateNotePage = () => {
@@ -9,7 +8,11 @@ const CreateNotePage = () => {
   return (
     <div className="min-h-[90vh] bg-background font-sans text-foreground">
       <main className="pt-16">
-        <CreateNoteSection />
+        <CreateNoteSection
+          onGenerate={() => {
+            setIsModalOpen(true);
+          }}
+        />
       </main>
 
       <LinkModal
