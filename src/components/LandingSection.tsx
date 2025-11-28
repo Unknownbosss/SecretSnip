@@ -61,7 +61,6 @@ const LandingSection = () => {
             <Link to="/create">
               <button
                 className="h-12 px-8 text-base rounded-full group flex gap-2 items-center justify-center bg-accent text-accent-foreground hover:bg-accent/90 transition-colors"
-                data-testid="button-cta-landing"
               >
                 Create a Secure Note
                 <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />

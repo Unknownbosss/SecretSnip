@@ -34,7 +34,6 @@ const NavBar = () => {
           <button
             onClick={toggleTheme}
             className="rounded-full text-muted-foreground hover:text-foreground cursor-pointer"
-            data-testid="button-theme-toggle"
           >
             {isDark ? <Sun size={18} /> : <Moon size={18} />}
           </button>
@@ -42,7 +41,6 @@ const NavBar = () => {
           <Link to="/create">
             <button
               className="font-medium px-5 py-2 bg-accent text-accent-foreground hover:bg-accent/90 transition-colors rounded-md cursor-pointer"
-              data-testid="button-create-note-nav"
             >
               Create Note
             </button>

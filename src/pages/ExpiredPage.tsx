@@ -32,7 +32,6 @@ const ExpiredPage = () => {
           <Link to="/">
             <button
               className="w-full sm:w-auto bg-accent text-accent-foreground hover:bg-accent/90 transition-colors h-10 px-8 text-base rounded-md group flex items-center justify-center cursor-pointer"
-              data-testid="button-return-home"
             >
               <Home className="mr-2 w-4 h-4" />
               Return Home
