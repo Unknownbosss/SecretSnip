@@ -1,11 +1,13 @@
 import { Outlet } from "react-router-dom";
+import NavBar from "../components/NavBar";
+import Footer from "../components/Footer";
 
 export default function LayoutPage() {
   return (
     <>
-      <h1>NAvBAr</h1>
-      {/* NavBar */}
+      <NavBar />
       <Outlet />
+      <Footer />
     </>
   );
 }
