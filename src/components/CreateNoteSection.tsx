@@ -9,7 +9,7 @@ const CreateNoteSection = ({ onGenerate }: CreateNoteSectionProps) => {
   const [views, setViews] = useState("1");
 
   return (
-    <section className="py-12 px-6 relative min-h-[calc(100vh-4rem)] flex items-center justify-center">
+    <section className="px-6 relative  flex items-center justify-center">
       <div className="container max-w-3xl mx-auto">
         <div className="mb-10 text-center">
           <h2 className="text-3xl font-bold tracking-tight mb-3">
@@ -38,7 +38,7 @@ const CreateNoteSection = ({ onGenerate }: CreateNoteSectionProps) => {
               value={noteContent}
               onChange={(e) => setNoteContent(e.target.value)}
               placeholder="Write your secret message here..."
-              className="w-full h-64 p-6 bg-transparent resize-none outline-none font-mono text-sm leading-relaxed placeholder:text-muted-foreground/50"
+              className="w-full h-70 p-6 bg-transparent resize-none outline-none font-mono text-sm leading-relaxed placeholder:text-muted-foreground/50"
               data-testid="input-note-content"
             />
 
