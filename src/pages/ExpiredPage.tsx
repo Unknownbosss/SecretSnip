@@ -1,11 +1,5 @@
 import { motion } from "framer-motion";
-import {
-  AlertTriangle,
-  ArrowLeft,
-  Home,
-  PlusCircle,
-  PlusIcon,
-} from "lucide-react";
+import { AlertTriangle, Home, PlusIcon } from "lucide-react";
 import { Link } from "react-router";
 
 const ExpiredPage = () => {
@@ -30,9 +24,7 @@ const ExpiredPage = () => {
 
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <Link to="/">
-            <button
-              className="w-full sm:w-auto bg-accent text-accent-foreground hover:bg-accent/90 transition-colors h-10 px-8 text-base rounded-md group flex items-center justify-center cursor-pointer"
-            >
+            <button className="w-full sm:w-auto bg-accent text-accent-foreground hover:bg-accent/90 transition-colors h-10 px-8 text-base rounded-md group flex items-center justify-center cursor-pointer">
               <Home className="mr-2 w-4 h-4" />
               Return Home
             </button>

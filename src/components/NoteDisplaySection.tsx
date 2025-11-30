@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Eye, Clock, AlertCircle } from "lucide-react";
+import { Eye, AlertCircle } from "lucide-react";
 
 interface NoteDisplaySectionProps {
   content?: string;
@@ -23,7 +23,7 @@ const NoteDisplaySection = ({
             <p className="font-semibold text-accent">Self-Destruct Warning</p>
             <p className="opacity-90 mt-1 text-muted-foreground text-balance leading-relaxed">
               This note will be destroyed after{" "}
-              <strong>{remainingViews}</strong> more view
+              <strong>{remainingViews || 1}</strong> more view
               {remainingViews !== 1 ? "s" : ""}. Copy it now if you need to save
               it.
             </p>
@@ -50,7 +50,8 @@ const NoteDisplaySection = ({
                 data-testid="text-remaining-views"
               >
                 <Eye className="w-3.5 h-3.5" />
-                {remainingViews} views left
+                {remainingViews || 1} view{remainingViews !== 1 ? "s" : ""}.
+                left
               </span>
               {/* <span className="flex items-center gap-1.5">
                 <Clock className="w-3.5 h-3.5" />
