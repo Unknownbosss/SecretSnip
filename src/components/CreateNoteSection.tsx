@@ -1,13 +1,19 @@
 import { motion } from "framer-motion";
-import { useState } from "react";
 
 interface CreateNoteSectionProps {
-  onGenerate: (note: string) => void;
+  onGenerate: () => void;
+  noteContent: string;
+  setNoteContent: React.Dispatch<React.SetStateAction<string>>;
+  views: number;
+  setViews: React.Dispatch<React.SetStateAction<number>>;
 }
-const CreateNoteSection = ({ onGenerate }: CreateNoteSectionProps) => {
-  const [noteContent, setNoteContent] = useState("");
-  const [views, setViews] = useState("1");
-
+const CreateNoteSection = ({
+  onGenerate,
+  noteContent,
+  setNoteContent,
+  views,
+  setViews,
+}: CreateNoteSectionProps) => {
   return (
     <section className="px-6 relative  flex items-center justify-center">
       <div className="container max-w-3xl mx-auto">
@@ -59,7 +65,7 @@ const CreateNoteSection = ({ onGenerate }: CreateNoteSectionProps) => {
                       min="1"
                       max="100"
                       value={views}
-                      onChange={(e) => setViews(e.target.value)}
+                      onChange={(e) => setViews(Number(e.target.value))}
                       className="flex rounded-md border border-input px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm w-20 h-9 font-mono text-center bg-background"
                       data-testid="input-max-views"
                     />
@@ -69,7 +75,7 @@ const CreateNoteSection = ({ onGenerate }: CreateNoteSectionProps) => {
               </div>
 
               <button
-                onClick={() => onGenerate(noteContent)}
+                onClick={() => onGenerate()}
                 disabled={!noteContent.trim()}
                 className="w-full sm:w-auto min-w-[160px] bg-primary text-primary-foreground border border-primary-border rounded-md px-4 py-2"
                 data-testid="button-generate-link"

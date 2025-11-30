@@ -3,3 +3,10 @@ export type FeatureCardProps = {
   title: string;
   description: string;
 };
+
+export interface Note {
+  _id?: string;
+  content: string;
+  maxVisits: number;
+  link?: string;
+}

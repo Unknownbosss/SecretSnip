@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Eye, Clock, AlertCircle } from "lucide-react";
 
 interface NoteDisplaySectionProps {
-  content: string;
+  content?: string;
   remainingViews: number;
 }
 const NoteDisplaySection = ({
@@ -52,10 +52,10 @@ const NoteDisplaySection = ({
                 <Eye className="w-3.5 h-3.5" />
                 {remainingViews} views left
               </span>
-              <span className="flex items-center gap-1.5">
+              {/* <span className="flex items-center gap-1.5">
                 <Clock className="w-3.5 h-3.5" />
                 Expires in 24h
-              </span>
+              </span> */}
             </div>
           </div>
 
@@ -64,8 +64,7 @@ const NoteDisplaySection = ({
             className="p-8 md:p-10 bg-card min-h-[300px] font-mono text-sm md:text-base leading-relaxed whitespace-pre-wrap text-foreground/90 selection:bg-accent/20 selection:text-accent"
             data-testid="text-note-content"
           >
-            {content ||
-              "No content available."}
+            {content || "No content available."}
           </div>
 
           {/* Watermark/Background Texture */}
