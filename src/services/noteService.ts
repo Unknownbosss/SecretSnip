@@ -40,12 +40,15 @@ export class NoteSeervie {
       console.error("Error fetching note:", error);
       // Provide more detailed error information
       if (error.response) {
-        // Server responded with error status
-        throw new Error(
+        // Server responded with error status - preserve status code
+        const customError: any = new Error(
           `Failed to fetch Note: ${error.response.status} - ${
             error.response.data?.message || error.response.statusText
           }`
         );
+        customError.status = error.response.status;
+        customError.response = error.response;
+        throw customError;
       } else if (error.request) {
         // Request was made but no response received (Network Error)
         const apiUrl = error.config?.baseURL || "unknown";

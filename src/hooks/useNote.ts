@@ -20,5 +20,15 @@ export const useNoteDetails = (id: string | undefined) => {
     queryFn: () => NoteSeervie.getNote(id!),
     enabled: !!id, // Only run query when id is available
     refetchOnWindowFocus: false,
+    retry: (failureCount, error: any) => {
+      // Don't retry on 404 errors (note not found/expired)
+      const status = error?.status;
+      const errorMessage = error?.message || "";
+      if (status === 404 || errorMessage.includes("404")) {
+        return false;
+      }
+      // Retry up to 2 times for other errors
+      return failureCount < 2;
+    },
   });
 };
